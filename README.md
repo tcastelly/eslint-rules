@@ -37,6 +37,7 @@ The plugin ships two bundles — `tcy@eslint-rules/back` and `tcy@eslint-rules/c
 | `no-static-key-in-map` | Problem | Disallow a static `key` on the root element returned from `.map()` / `.flatMap()` |
 | `no-v-model-on-prop` | Problem | Disallow `v-model` bound to a component prop (`c.x` where `x` is in `Props`) |
 | `no-unused-setup-return` | Suggestion | Disallow a key returned by a composable (`useXxx.ts`) that the component doesn't use (render or other compositions) |
+| `no-prop-mutation` | Problem | Disallow mutating a component prop (assignment, `++`, `delete`, array methods) |
 
 ### Other rules (registered, but not enabled by either bundle by default)
 
@@ -672,4 +673,28 @@ export default function (props: Props) {
     reload,        // ✓ public API
   };
 }
+```
+
+#### no-prop-mutation
+
+**Type:** Problem
+
+**Description:** Disallows mutating a prop of the component, in a function receiving a `Context<typeof setup, Props>`: assignment (including destructuring), `++` / `--`, `delete` and the mutating array methods (`push`, `pop`, `shift`, `unshift`, `splice`, `sort`, `reverse`, `fill`, `copyWithin`). A field of a prop object (`c.row.field`) is reported too, as the object belongs to the parent component.
+
+`v-model` is checked by `no-v-model-on-prop`.
+
+**Not reported:** a mutation through an alias (`const f = c.row; f.x = 1`), `props.x = …` in a composable, `Map` / `Set` methods and `Object.assign(c.row, …)`.
+
+**Requires** TypeScript type information (`parserOptions.projectService`); without it the rule does nothing.
+
+**Options:**
+- `contextTypeName` (string, default: `'Context'`) - Name of the context type
+
+```tsx
+// Props: { value: string; row: RowDto; list: string[] }
+c.value = 'a';          // ✗
+c.row.field = 'a';      // ✗
+c.list.push('a');       // ✗
+c.value$ = 'a';         // ✓ not a prop
+c.emit('update:value'); // ✓
 ```

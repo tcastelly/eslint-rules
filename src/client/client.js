@@ -24,5 +24,6 @@ export default {
     'tcy/consistent-const-scoping': 'error',
     'tcy/no-v-model-on-prop': 'error',
     'tcy/no-unused-setup-return': 'error',
+    'tcy/no-prop-mutation': 'error',
   }
 }
