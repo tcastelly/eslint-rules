@@ -16,7 +16,7 @@ export default {
           return;
         }
 
-        const sourceCode = context.getSourceCode();
+        const sourceCode = context.sourceCode;
         const first = node.elements[0];
         if (!first) return;
 

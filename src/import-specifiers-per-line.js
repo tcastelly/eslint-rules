@@ -25,7 +25,7 @@ export default {
 
     return {
       ImportDeclaration(node) {
-        const sourceCode = context.getSourceCode();
+        const sourceCode = context.sourceCode;
 
         let importText = sourceCode.getText(node);
 

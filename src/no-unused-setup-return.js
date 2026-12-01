@@ -51,7 +51,7 @@ export default {
   },
 
   create(context) {
-    const filename = context.filename ?? context.getFilename();
+    const filename = context.filename;
 
     // `Component.ts` (`setup`) or a composable (`useXxx.ts`, default export)
     const isComposable = isComposableFile(filename);

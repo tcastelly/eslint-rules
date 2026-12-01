@@ -13,7 +13,7 @@ export default {
         const { specifiers } = node;
         if (!specifiers || specifiers.length <= 1) return;
 
-        const sourceCode = context.getSourceCode();
+        const sourceCode = context.sourceCode;
 
         // Check if each specifier is already on its own line and last has comma
         let needsFix = false;

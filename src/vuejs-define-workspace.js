@@ -12,7 +12,7 @@ export default {
   },
 
   create(context) {
-    const filename = context.getFilename();
+    const filename = context.filename;
     const basename = path.basename(filename);
 
     const requiresRoute =

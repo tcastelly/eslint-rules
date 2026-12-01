@@ -55,7 +55,7 @@ export default {
   },
 
   create(context) {
-    const source = context.getSourceCode();
+    const source = context.sourceCode;
 
     const ignored = resolveIgnored(context.options[0]);
 

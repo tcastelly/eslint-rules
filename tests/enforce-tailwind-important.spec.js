@@ -64,7 +64,7 @@ const lint = (code, options = []) => {
   const reports = [];
   const context = {
     options,
-    getSourceCode: () => ({ getText: (node) => code.slice(node.start, node.end) }),
+    sourceCode: { getText: (node) => code.slice(node.start, node.end) },
     report: (r) => reports.push(r),
   };
   const visitors = rule.create(context);
